@@ -26,6 +26,14 @@ pip install -r requirements.txt
 
 Na Windowsu se okruženje aktivira sa `.venv\Scripts\activate`.
 
+## Pokretanje
+
+```
+python src/server.py
+```
+
+Zatim u pregledaču otvoriti http://127.0.0.1:5001.
+
 ## Kod
 
 - `src/board.py`: tabla i stanje svake tačke (slobodna, iskorištena, izbačena)
@@ -33,3 +41,10 @@ Na Windowsu se okruženje aktivira sa `.venv\Scripts\activate`.
 - `src/rules.py`: ista pravila, brza, u Numbi; moraju davati iste odgovore kao spora
 - `src/seeds.py`: seed, da se svaka partija može ponoviti
 - `src/random_player.py`: slučajni igrač, kod kojeg je svaki dozvoljen potez jednako vjerovatan
+- `src/candidates.py`: potezi koje pretraga gleda: svi dozvoljeni kad ih je malo, inače mali trouglovi
+- `src/evaluation.py`: procjena pozicije kad pretraga stane prije kraja partije
+- `src/search.py`: alfa-beta pretraga s iterativnim produbljivanjem i transpozicionom tabelom
+- `src/ai_player.py`: AI igrač
+- `src/api.py`: provjera poteza i stanje partije za stranicu
+- `src/server.py`: lokalni Flask server
+- `src/static/`: stranica s tablom na canvasu

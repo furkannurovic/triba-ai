@@ -181,3 +181,25 @@ def list_legal_moves(point_state, free_side, width):
                     moves[n, 2] = free[k]
                     n += 1
     return moves
+
+
+@njit(cache=True)
+def first_legal_moves(point_state, free_side, width, limit):
+    """At most limit legal moves, in the order count_legal_moves counts them."""
+    moves = []
+    free = free_point_list(point_state)
+    for i in range(len(free)):
+        for j in range(i + 1, len(free)):
+            if free_side[free[i], free[j]] == 0:
+                continue
+            for k in range(j + 1, len(free)):
+                if is_legal_move(point_state, free_side, width, free[i], free[j], free[k]):
+                    moves.append((free[i], free[j], free[k]))
+                    if len(moves) == limit:
+                        return moves
+    return moves
+
+
+@njit(cache=True)
+def has_legal_move(point_state, free_side, width):
+    return len(first_legal_moves(point_state, free_side, width, 1)) > 0

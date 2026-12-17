@@ -1,0 +1,118 @@
+:root {
+  --ink: #1b2a41;
+  --muted: #5d6b80;
+  --page: #e8ecf2;
+  --paper: #fbfcfe;
+  --line: #c6cfdb;
+  --error: #b8283a;
+  --turn: #2456c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+input,
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+input {
+  width: 4.5em;
+  padding: 6px 8px;
+}
+
+button {
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--turn);
+  outline-offset: 2px;
+}
+
+.status {
+  margin: 20px 0 10px;
+  font-weight: 600;
+}
+
+.frame {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  background: var(--paper);
+  border-left: 8px solid var(--turn);
+  border-right: 8px solid var(--turn);
+  border-radius: 8px;
+}
+
+canvas {
+  display: block;
+  cursor: pointer;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 10px 0;
+  color: var(--error);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
