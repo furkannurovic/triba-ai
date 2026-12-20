@@ -1,0 +1,120 @@
+"""Experiment 5.1: the AI against the random player.
+
+python src/experiment_51.py trial   20 games per board, to see how long the full run takes
+python src/experiment_51.py         1000 games per board, results in results/e51/
+
+Half the games the AI plays first, half second. Every game has its own seed, made from
+its label, so any single game can be played again exactly.
+"""
+
+import csv
+import json
+import math
+import os
+import sys
+import time
+from multiprocessing import Pool
+
+from games import moves_as_points, play_ai_vs_random
+from measure_speed import BUDGETS_FILE, board_size
+from seeds import MASTER_SEED, game_seed
+
+BOARDS = ["6x6", "10x10", "20x20"]
+GAMES = 1000
+TRIAL_GAMES = 20
+MAX_CANDIDATES = 200
+RESULTS = BUDGETS_FILE.parent / "e51"
+
+
+def wilson_interval(wins, games, z=1.96):
+    """95% interval for the true win rate."""
+    p = wins / games
+    center = (p + z * z / (2 * games)) / (1 + z * z / games)
+    half = z * math.sqrt(p * (1 - p) / games + z * z / (4 * games * games)) / (1 + z * z / games)
+    return center - half, center + half
+
+
+def game_list(games_per_board):
+    games = []
+    for board in BOARDS:
+        for number in range(games_per_board):
+            ai_first = number % 2 == 0
+            side = "first" if ai_first else "second"
+            games.append({"board": board, "ai_first": ai_first, "label": f"e51/{board}/{side}/{number}"})
+    return games
+
+
+def play(game, budgets):
+    width, height = board_size(game["board"])
+    seed = game_seed(MASTER_SEED, game["label"])
+    settings = {"max_nodes": budgets[game["board"]]["max_nodes"], "time_limit": None, "max_candidates": MAX_CANDIDATES}
+    start = time.perf_counter()
+    result = play_ai_vs_random(width, height, [], game["ai_first"], seed, settings)
+    return {
+        **game,
+        "seed": seed,
+        "ai_won": result["ai_won"],
+        "moves": moves_as_points(result["moves"], width),
+        "seconds": time.perf_counter() - start,
+    }
+
+
+def play_all(games, budgets):
+    with Pool(os.cpu_count()) as pool:
+        return pool.starmap(play, [(game, budgets) for game in games])
+
+
+def write_results(results, budgets):
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "lost").mkdir(exist_ok=True)
+    with open(RESULTS / "games.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["label", "board", "ai_first", "seed", "ai_won", "move_count"])
+        for r in results:
+            writer.writerow([r["label"], r["board"], r["ai_first"], r["seed"], r["ai_won"], len(r["moves"])])
+            if not r["ai_won"]:
+                width, height = board_size(r["board"])
+                saved = {"label": r["label"], "seed": r["seed"], "ai_first": r["ai_first"],
+                         "width": width, "height": height, "removed": [], "moves": r["moves"]}
+                name = r["label"].replace("/", "_") + ".json"
+                (RESULTS / "lost" / name).write_text(json.dumps(saved) + "\n")
+
+    lines = ["# Eksperiment 5.1: AI protiv slučajnog igrača", "",
+             f"Glavni seed: {MASTER_SEED}. Kandidata po poziciji najviše: {MAX_CANDIDATES}.", "",
+             "| Tabla | Pozicija po potezu | AI prvi | AI drugi | Ukupno | 95% interval |",
+             "|---|---|---|---|---|---|"]
+    for board in BOARDS:
+        rows = [r for r in results if r["board"] == board]
+        first = [r for r in rows if r["ai_first"]]
+        second = [r for r in rows if not r["ai_first"]]
+        wins = sum(r["ai_won"] for r in rows)
+        low, high = wilson_interval(wins, len(rows))
+        lines.append(f"| {board} | {budgets[board]['max_nodes']} "
+                     f"| {sum(r['ai_won'] for r in first)}/{len(first)} "
+                     f"| {sum(r['ai_won'] for r in second)}/{len(second)} "
+                     f"| {wins}/{len(rows)} | {100 * low:.1f}–{100 * high:.1f} % |")
+    (RESULTS / "summary.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def main():
+    budgets = json.loads(BUDGETS_FILE.read_text())
+    trial = len(sys.argv) > 1 and sys.argv[1] == "trial"
+    games = game_list(TRIAL_GAMES if trial else GAMES)
+    start = time.perf_counter()
+    results = play_all(games, budgets)
+    elapsed = time.perf_counter() - start
+    if trial:
+        for board in BOARDS:
+            seconds = sum(r["seconds"] for r in results if r["board"] == board)
+            wins = sum(r["ai_won"] for r in results if r["board"] == board)
+            estimate = seconds * GAMES / TRIAL_GAMES / os.cpu_count() / 60
+            print(f"{board}: AI won {wins}/{TRIAL_GAMES}, full run about {estimate:.0f} min")
+        print(f"trial took {elapsed:.0f} s")
+        return
+    write_results(results, budgets)
+    print(f"took {elapsed / 60:.1f} min")
+
+
+if __name__ == "__main__":
+    main()

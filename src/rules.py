@@ -124,12 +124,23 @@ def apply_move_in_place(point_state, free_side, width, a, b, c):
     block_side_points(point_state, width, b, c)
     block_side_points(point_state, width, c, a)
 
+    min_x = min(a % width, b % width, c % width)
+    max_x = max(a % width, b % width, c % width)
+    min_y = min(a // width, b // width, c // width)
+    max_y = max(a // width, b // width, c // width)
     free = free_point_list(point_state)
     for i in range(len(free)):
+        p = free[i]
+        px, py = p % width, p // width
         for j in range(i + 1, len(free)):
-            p = free[i]
             q = free[j]
-            if free_side[p, q] == 1 and touches_triangle(width, p, q, a, b, c):
+            if free_side[p, q] == 0:
+                continue
+            qx, qy = q % width, q // width
+            # A side outside the triangle's bounding box cannot touch it.
+            if max(px, qx) < min_x or min(px, qx) > max_x or max(py, qy) < min_y or min(py, qy) > max_y:
+                continue
+            if touches_triangle(width, p, q, a, b, c):
                 free_side[p, q] = 0
                 free_side[q, p] = 0
 

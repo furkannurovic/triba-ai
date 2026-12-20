@@ -1,0 +1,17 @@
+{
+  "6x6": {
+    "target_seconds": 0.1,
+    "max_nodes": 1535,
+    "measured_moves": 44
+  },
+  "10x10": {
+    "target_seconds": 0.25,
+    "max_nodes": 5675,
+    "measured_moves": 84
+  },
+  "20x20": {
+    "target_seconds": 0.5,
+    "max_nodes": 1775,
+    "measured_moves": 149
+  }
+}

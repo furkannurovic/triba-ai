@@ -19,6 +19,8 @@ let selected = [];   // points picked for the next move
 let hover = null;    // point under the mouse
 let cell = MAX_CELL; // distance between two neighbouring points, in CSS pixels
 let busy = false;    // waiting for the server
+let shown = 0;       // moves on the board; fewer than all while replaying a game
+let latestStep = 0;  // replay answers that arrive late are not drawn
 
 function samePoint(a, b) {
   return a !== null && b !== null && a[0] === b[0] && a[1] === b[1];
@@ -34,6 +36,10 @@ function toPixel(p) {
 
 function playerColor() {
   return PLAYERS[state.to_move].color;
+}
+
+function replaying() {
+  return shown < game.moves.length;
 }
 
 async function ask(url, body) {
@@ -55,13 +61,35 @@ async function load(nextGame) {
   busy = false;
   if (!answer.ok) {
     showMessage(answer.reason);
-    return;
+    return false;
   }
   game = nextGame;
   state = answer;
+  shown = game.moves.length;
   selected = [];
   showMessage("");
+  document.getElementById("width").value = game.width;
+  document.getElementById("height").value = game.height;
   resize();
+  return true;
+}
+
+// Shows the board after the first count moves of the game.
+async function showMoves(count) {
+  shown = count;
+  latestStep += 1;
+  const step = latestStep;
+  const answer = await ask("/api/state", { ...game, moves: game.moves.slice(0, count) });
+  if (step !== latestStep) {
+    return;
+  }
+  if (!answer.ok) {
+    showMessage(answer.reason);
+    return;
+  }
+  state = answer;
+  selected = [];
+  render();
 }
 
 async function tryMove(triangle) {
@@ -71,6 +99,7 @@ async function tryMove(triangle) {
   selected = [];
   if (answer.ok) {
     game.moves.push(triangle);
+    shown = game.moves.length;
     state = answer.state;
     showMessage("");
   } else {
@@ -86,7 +115,9 @@ function showMessage(text) {
 function showStatus() {
   const status = document.getElementById("status");
   let color = GAME_OVER_COLOR;
-  if (state.game_over) {
+  if (replaying()) {
+    status.textContent = "Pregled partije. Igra se nastavlja od posljednjeg poteza.";
+  } else if (state.game_over) {
     const loser = PLAYERS[state.to_move].name;
     const winner = PLAYERS[state.winner].name;
     status.textContent = `Kraj partije. ${loser} nema dozvoljenog poteza, pobijedio je ${winner}.`;
@@ -96,6 +127,9 @@ function showStatus() {
   }
   document.documentElement.style.setProperty("--turn", color);
   document.getElementById("undo").disabled = game.moves.length === 0;
+  document.getElementById("back").disabled = shown === 0;
+  document.getElementById("forward").disabled = !replaying();
+  document.getElementById("move-number").textContent = `Potez ${shown} od ${game.moves.length}`;
 }
 
 function resize() {
@@ -123,7 +157,7 @@ function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawTriangles();
   drawPoints();
-  if (!state.game_over) {
+  if (!state.game_over && !replaying()) {
     drawSelection();
   }
   showStatus();
@@ -227,7 +261,7 @@ function pointAt(event) {
 }
 
 canvas.addEventListener("click", (event) => {
-  if (state === null || state.game_over || busy) {
+  if (state === null || state.game_over || busy || replaying()) {
     return;
   }
   const point = pointAt(event);
@@ -267,9 +301,62 @@ function clearSelection() {
 
 document.getElementById("clear").addEventListener("click", clearSelection);
 
+function stepBack() {
+  if (shown > 0 && !busy) {
+    showMoves(shown - 1);
+  }
+}
+
+function stepForward() {
+  if (replaying() && !busy) {
+    showMoves(shown + 1);
+  }
+}
+
 document.addEventListener("keydown", (event) => {
+  if (event.target.tagName === "INPUT") {
+    return;
+  }
   if (event.key === "Escape") {
     clearSelection();
+  } else if (event.key === "ArrowLeft") {
+    stepBack();
+  } else if (event.key === "ArrowRight") {
+    stepForward();
+  }
+});
+
+document.getElementById("back").addEventListener("click", stepBack);
+document.getElementById("forward").addEventListener("click", stepForward);
+
+document.getElementById("save").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = "data:application/json," + encodeURIComponent(JSON.stringify(game));
+  link.download = "triba-partija.json";
+  link.click();
+});
+
+document.getElementById("open").addEventListener("click", () => {
+  document.getElementById("open-file").click();
+});
+
+// A saved game opens at its start, ready to be stepped through.
+document.getElementById("open-file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) {
+    return;
+  }
+  let saved;
+  try {
+    saved = JSON.parse(await file.text());
+  } catch (error) {
+    showMessage("Fajl nije sačuvana partija.");
+    return;
+  }
+  const opened = await load({ width: saved.width, height: saved.height, removed: saved.removed || [], moves: saved.moves || [] });
+  if (opened) {
+    showMoves(0);
   }
 });
 

@@ -32,7 +32,15 @@ Na Windowsu se okruženje aktivira sa `.venv\Scripts\activate`.
 python src/server.py
 ```
 
-Zatim u pregledaču otvoriti http://127.0.0.1:5001.
+Zatim u pregledaču otvoriti http://127.0.0.1:5001. Partija se može sačuvati, otvoriti i pregledati potez po potez.
+
+## Eksperimenti
+
+```
+python src/measure_speed.py          # zadato vrijeme po potezu u broj pozicija, results/budgets.json
+python src/experiment_51.py trial    # kratka proba, procjena trajanja
+python src/experiment_51.py          # 5.1: AI protiv slučajnog igrača, results/e51/
+```
 
 ## Kod
 
@@ -41,10 +49,13 @@ Zatim u pregledaču otvoriti http://127.0.0.1:5001.
 - `src/rules.py`: ista pravila, brza, u Numbi; moraju davati iste odgovore kao spora
 - `src/seeds.py`: seed, da se svaka partija može ponoviti
 - `src/random_player.py`: slučajni igrač, kod kojeg je svaki dozvoljen potez jednako vjerovatan
-- `src/candidates.py`: potezi koje pretraga gleda: svi dozvoljeni kad ih je malo, inače mali trouglovi
+- `src/candidates.py`: potezi koje pretraga gleda: svi dozvoljeni kad ih je malo, inače mali trouglovi i trouglovi koji zatvore 3 do 10 tačaka
 - `src/evaluation.py`: procjena pozicije kad pretraga stane prije kraja partije
 - `src/search.py`: alfa-beta pretraga s iterativnim produbljivanjem i transpozicionom tabelom
+- `src/solver.py`: tačno rješenje pozicija sa najviše 60 dozvoljenih poteza (Grundy vrijednosti)
 - `src/ai_player.py`: AI igrač
 - `src/api.py`: provjera poteza i stanje partije za stranicu
 - `src/server.py`: lokalni Flask server
+- `src/games.py`: partije AI protiv slučajnog igrača za eksperimente
+- `src/measure_speed.py`, `src/experiment_51.py`: mjerenje brzine i eksperiment 5.1
 - `src/static/`: stranica s tablom na canvasu
