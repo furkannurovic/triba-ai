@@ -1,0 +1,8 @@
+label,move,legal_moves,cause,fixed
+e51/10x10/first/92,13,132,lost before the solver could judge,
+e51/10x10/second/65,14,109,lost before the solver could judge,
+e51/10x10/second/89,14,77,lost before the solver could judge,
+e51/6x6/first/28,5,130,lost before the solver could judge,
+e51/6x6/first/36,5,60,lost before the solver could judge,
+e51/6x6/first/86,5,69,lost before the solver could judge,
+e51/6x6/second/15,6,47,lost before the solver could judge,

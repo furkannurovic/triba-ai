@@ -10,4 +10,8 @@ Napravljen je Flask server koji provjerava poteze i vraća stanje partije. Stran
 
 ## Dan 3
 
-Dodat je solver koji tačno rješava pozicije sa najviše 60 dozvoljenih poteza, pa AI pred kraj partije igra savršeno. Pretraga sada gleda i trouglove koji zatvore 3 do 10 slobodnih tačaka. Vrijeme po potezu je pretvoreno u fiksan broj pozicija, da se eksperimenti mogu tačno ponoviti. Pokrenut je eksperiment 5.1 sa 1000 partija po tabli protiv slučajnog igrača. Partija se može sačuvati, otvoriti i pregledati potez po potez.
+Dodat je solver koji tačno rješava pozicije sa najviše 60 dozvoljenih poteza, pa AI pred kraj partije igra savršeno. Pretraga sada gleda i trouglove koji zatvore 3 do 10 slobodnih tačaka. Vrijeme po potezu je pretvoreno u fiksan broj pozicija, da se eksperimenti mogu tačno ponoviti. U eksperimentu 5.1 AI je protiv slučajnog igrača pobijedio u 978 od 1000 partija na 6 × 6, 991 na 10 × 10 i 984 na 20 × 20. Partija se može sačuvati, otvoriti i pregledati potez po potez.
+
+## Dan 4
+
+Svaki poraz iz eksperimenta 5.1 je objašnjen alatom koji nađe prvu grešku AI: 17 od 47 poraza su greške u pozicijama sa 109 do 194 dozvoljena poteza, a ostali su odlučeni ranije, u većim pozicijama. AI sada bira potez solverom kad pozicija ima najviše 200 dozvoljenih poteza i u svih 17 tih pozicija igra dobitni potez. Dodati su protivnici: pohlepni, zamka sa solverom i AI sa četiri puta više pozicija. U eksperimentu 5.2 AI kao prvi igrač na malim neparnim tablama nijednom nije pogriješio, a na 7 × 7 i 9 × 9 gubi rijetko protiv slabijih protivnika i u oko polovini partija protiv jačeg AI. Partije eksperimenata se sada čuvaju čim se završe.

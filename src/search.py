@@ -12,6 +12,7 @@ from solver import SOLVER_MOVES, solve
 
 WIN = 1_000_000
 MAX_DEPTH = 100
+ROOT_SOLVER_MOVES = 200   # the solver picks the AI's own move up to this many legal moves
 
 EXACT = 0
 LOWER = 1   # the real value is at least this
@@ -43,10 +44,10 @@ def play_on_copy(point_state, free_side, width, move):
     return point_state, free_side
 
 
-def exact_value(point_state, free_side, width):
-    """WIN or -WIN when the position has few legal moves, otherwise None."""
-    moves = first_legal_moves(point_state, free_side, width, SOLVER_MOVES + 1)
-    if len(moves) > SOLVER_MOVES:
+def exact_value(point_state, free_side, width, limit):
+    """WIN or -WIN when the position has at most limit legal moves, otherwise None."""
+    moves = first_legal_moves(point_state, free_side, width, limit + 1)
+    if len(moves) > limit:
         return None
     won, _ = solve(moves, width)
     return WIN if won else -WIN
@@ -65,7 +66,7 @@ def negamax(point_state, free_side, key, depth, alpha, beta, search):
     width = search["width"]
     height = search["height"]
 
-    value = exact_value(point_state, free_side, width)
+    value = exact_value(point_state, free_side, width, search["solver_moves"])
     if value is not None:
         return value
     if depth == 0:
@@ -128,11 +129,12 @@ def best_move(point_state, free_side, width, height, played, settings):
 
     With few legal moves the solver decides. If not even depth 1 finishes, the first candidate is played.
     """
-    legal = first_legal_moves(point_state, free_side, width, SOLVER_MOVES + 1)
+    root_solver_moves = settings.get("root_solver_moves", ROOT_SOLVER_MOVES)
+    legal = first_legal_moves(point_state, free_side, width, root_solver_moves + 1)
     if len(legal) == 0:
         return None, {"depth": 0, "nodes": 0, "value": -WIN}
     moves = candidate_moves(point_state, free_side, width, height, settings["max_candidates"])
-    if len(legal) <= SOLVER_MOVES:
+    if len(legal) <= root_solver_moves:
         won, move = solve(legal, width)
         if won:
             return move, {"depth": 0, "nodes": 1, "value": WIN}
@@ -144,6 +146,7 @@ def best_move(point_state, free_side, width, height, played, settings):
         "width": width,
         "height": height,
         "max_candidates": settings["max_candidates"],
+        "solver_moves": settings.get("solver_moves", SOLVER_MOVES),
         "table": {},
         "budget": new_budget(settings["max_nodes"], settings["time_limit"]),
     }

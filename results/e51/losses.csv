@@ -1,0 +1,48 @@
+label,move,legal_moves,cause,fixed
+e51/10x10/first/458,15,170,search too shallow,yes
+e51/10x10/first/472,13,167,wrong evaluation,yes
+e51/10x10/first/890,13,69,lost before the solver could judge,
+e51/10x10/second/13,16,113,lost before the solver could judge,
+e51/10x10/second/329,12,145,search too shallow,yes
+e51/10x10/second/55,18,129,lost before the solver could judge,
+e51/10x10/second/609,14,113,lost before the solver could judge,
+e51/10x10/second/89,14,77,lost before the solver could judge,
+e51/10x10/second/939,14,158,search too shallow,yes
+e51/20x20/first/0,67,124,wrong evaluation,yes
+e51/20x20/first/142,75,194,wrong evaluation,yes
+e51/20x20/first/380,69,169,wrong evaluation,yes
+e51/20x20/first/446,67,157,lost before the solver could judge,
+e51/20x20/first/508,69,132,wrong evaluation,yes
+e51/20x20/first/602,67,173,wrong evaluation,yes
+e51/20x20/first/834,69,159,wrong evaluation,yes
+e51/20x20/first/838,69,109,search too shallow,yes
+e51/20x20/second/23,64,127,lost before the solver could judge,
+e51/20x20/second/535,62,83,lost before the solver could judge,
+e51/20x20/second/603,60,170,lost before the solver could judge,
+e51/20x20/second/609,64,179,wrong evaluation,yes
+e51/20x20/second/641,70,142,wrong evaluation,yes
+e51/20x20/second/69,68,106,wrong evaluation,yes
+e51/20x20/second/843,70,141,wrong evaluation,yes
+e51/20x20/second/959,70,92,search too shallow,yes
+e51/6x6/first/120,5,82,lost before the solver could judge,
+e51/6x6/first/222,5,60,lost before the solver could judge,
+e51/6x6/first/28,5,130,lost before the solver could judge,
+e51/6x6/first/298,5,69,lost before the solver could judge,
+e51/6x6/first/36,5,60,lost before the solver could judge,
+e51/6x6/first/502,5,117,lost before the solver could judge,
+e51/6x6/first/534,5,29,lost before the solver could judge,
+e51/6x6/first/558,5,63,lost before the solver could judge,
+e51/6x6/first/648,5,52,lost before the solver could judge,
+e51/6x6/first/814,3,132,lost before the solver could judge,
+e51/6x6/first/840,5,119,lost before the solver could judge,
+e51/6x6/first/86,5,69,lost before the solver could judge,
+e51/6x6/second/123,6,75,lost before the solver could judge,
+e51/6x6/second/15,6,47,lost before the solver could judge,
+e51/6x6/second/183,6,87,lost before the solver could judge,
+e51/6x6/second/211,4,66,lost before the solver could judge,
+e51/6x6/second/237,6,12,lost before the solver could judge,
+e51/6x6/second/619,4,38,lost before the solver could judge,
+e51/6x6/second/653,4,191,search too shallow,yes
+e51/6x6/second/703,4,105,lost before the solver could judge,
+e51/6x6/second/785,6,21,lost before the solver could judge,
+e51/6x6/second/875,6,63,lost before the solver could judge,

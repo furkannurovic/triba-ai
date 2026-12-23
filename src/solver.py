@@ -131,3 +131,12 @@ def solve(moves, width):
         if value_after(i, touching, points, seen) == 0:
             return True, moves[i]
     return False, None
+
+
+def winning_moves(moves, width):
+    """Every move after which the opponent is lost. moves are all legal moves."""
+    if len(moves) == 0:
+        return []
+    touching, points = prepare(moves, width)
+    seen = {}
+    return [moves[i] for i in range(len(moves)) if value_after(i, touching, points, seen) == 0]

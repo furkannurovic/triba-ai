@@ -40,7 +40,13 @@ Zatim u pregledaču otvoriti http://127.0.0.1:5001. Partija se može sačuvati, 
 python src/measure_speed.py          # zadato vrijeme po potezu u broj pozicija, results/budgets.json
 python src/experiment_51.py trial    # kratka proba, procjena trajanja
 python src/experiment_51.py          # 5.1: AI protiv slučajnog igrača, results/e51/
+python src/experiment_51.py check    # 5.1 ponovo za prvih 100 partija po tabli, s trenutnim AI, results/e51/after_fix/
+python src/explain_losses.py results/e51/lost   # prva greška AI u svakoj izgubljenoj partiji i njen uzrok
+python src/experiment_52.py trial    # kratka proba eksperimenta 5.2
+python src/experiment_52.py          # 5.2: AI kao prvi igrač na tablama s neparnom stranicom, results/e52/
 ```
+
+Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src/experiment_51.py summary` (ili isto za 5.2) napravi tabelu od već sačuvanih partija.
 
 ## Kod
 
@@ -51,11 +57,13 @@ python src/experiment_51.py          # 5.1: AI protiv slučajnog igrača, result
 - `src/random_player.py`: slučajni igrač, kod kojeg je svaki dozvoljen potez jednako vjerovatan
 - `src/candidates.py`: potezi koje pretraga gleda: svi dozvoljeni kad ih je malo, inače mali trouglovi i trouglovi koji zatvore 3 do 10 tačaka
 - `src/evaluation.py`: procjena pozicije kad pretraga stane prije kraja partije
-- `src/search.py`: alfa-beta pretraga s iterativnim produbljivanjem i transpozicionom tabelom
-- `src/solver.py`: tačno rješenje pozicija sa najviše 60 dozvoljenih poteza (Grundy vrijednosti)
+- `src/search.py`: alfa-beta pretraga s iterativnim produbljivanjem i transpozicionom tabelom; kad pozicija ima najviše 200 dozvoljenih poteza, potez bira solver, a unutar pretrage solver rješava pozicije sa najviše 60
+- `src/solver.py`: tačno rješenje pozicije preko Grundy vrijednosti i lista svih dobitnih poteza
 - `src/ai_player.py`: AI igrač
 - `src/api.py`: provjera poteza i stanje partije za stranicu
 - `src/server.py`: lokalni Flask server
-- `src/games.py`: partije AI protiv slučajnog igrača za eksperimente
-- `src/measure_speed.py`, `src/experiment_51.py`: mjerenje brzine i eksperiment 5.1
+- `src/games.py`: cijele partije za eksperimente
+- `src/opponents.py`: protivnici za eksperiment 5.2: slučajni, pohlepni, zamka sa solverom i AI sa četiri puta više pozicija
+- `src/explain_losses.py`: za izgubljenu partiju nađe prvu grešku AI i njen uzrok
+- `src/measure_speed.py`, `src/experiment_51.py`, `src/experiment_52.py`: mjerenje brzine i eksperimenti 5.1 i 5.2
 - `src/static/`: stranica s tablom na canvasu
