@@ -15,3 +15,7 @@ Dodat je solver koji tačno rješava pozicije sa najviše 60 dozvoljenih poteza,
 ## Dan 4
 
 Svaki poraz iz eksperimenta 5.1 je objašnjen alatom koji nađe prvu grešku AI: 17 od 47 poraza su greške u pozicijama sa 109 do 194 dozvoljena poteza, a ostali su odlučeni ranije, u većim pozicijama. AI sada bira potez solverom kad pozicija ima najviše 200 dozvoljenih poteza i u svih 17 tih pozicija igra dobitni potez. Dodati su protivnici: pohlepni, zamka sa solverom i AI sa četiri puta više pozicija. U eksperimentu 5.2 AI kao prvi igrač na malim neparnim tablama nijednom nije pogriješio, a na 7 × 7 i 9 × 9 gubi rijetko protiv slabijih protivnika i u oko polovini partija protiv jačeg AI. Partije eksperimenata se sada čuvaju čim se završe.
+
+## Dan 5
+
+U eksperimentu 5.3 solver je tačno riješio parne table od 2 × 2 do 2 × 12 i 4 × 4, i na svima pobjeđuje prvi igrač, a 4 × 6 i 6 × 6 nije riješio za 10 minuta. Na četiri posebne table s izbačenim tačkama AI je pobijedio slučajnog igrača u 157 od 160 partija. Stranica je dobila novi izgled, kao stara geodetska karta. Dodata je igra protiv računara i računar protiv računara, s izborom vremena po potezu. Uređivač table omogućava izbor dimenzija i izbacivanje tačaka klikom.

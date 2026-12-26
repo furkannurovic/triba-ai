@@ -32,7 +32,12 @@ Na Windowsu se okruženje aktivira sa `.venv\Scripts\activate`.
 python src/server.py
 ```
 
-Zatim u pregledaču otvoriti http://127.0.0.1:5001. Partija se može sačuvati, otvoriti i pregledati potez po potez.
+Zatim u pregledaču otvoriti http://127.0.0.1:5001.
+
+- Način igre: dva igrača, protiv računara (čovjek bira da li igra prvi ili drugi) i računar protiv računara, s pauzom.
+- Vrijeme računara po potezu: 0,5 s, 1 s ili 2 s.
+- „Uredi tablu“: izbor širine i visine (2 do 20) i klik na tačke koje se izbacuju; „Nova partija“ počinje igru na toj tabli.
+- Partija se može sačuvati, otvoriti i pregledati potez po potez, dugmadima ili strelicama na tastaturi.
 
 ## Eksperimenti
 
@@ -44,6 +49,7 @@ python src/experiment_51.py check    # 5.1 ponovo za prvih 100 partija po tabli,
 python src/explain_losses.py results/e51/lost   # prva greška AI u svakoj izgubljenoj partiji i njen uzrok
 python src/experiment_52.py trial    # kratka proba eksperimenta 5.2
 python src/experiment_52.py          # 5.2: AI kao prvi igrač na tablama s neparnom stranicom, results/e52/
+python src/experiment_53.py          # 5.3: male parne table riješene tačno i AI na posebnim tablama, results/e53/
 ```
 
 Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src/experiment_51.py summary` (ili isto za 5.2) napravi tabelu od već sačuvanih partija.
@@ -60,10 +66,10 @@ Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src
 - `src/search.py`: alfa-beta pretraga s iterativnim produbljivanjem i transpozicionom tabelom; kad pozicija ima najviše 200 dozvoljenih poteza, potez bira solver, a unutar pretrage solver rješava pozicije sa najviše 60
 - `src/solver.py`: tačno rješenje pozicije preko Grundy vrijednosti i lista svih dobitnih poteza
 - `src/ai_player.py`: AI igrač
-- `src/api.py`: provjera poteza i stanje partije za stranicu
-- `src/server.py`: lokalni Flask server
+- `src/api.py`: provjera poteza, stanje partije i potez računara za stranicu
+- `src/server.py`: lokalni Flask server; `/api/ai-move` vraća potez računara
 - `src/games.py`: cijele partije za eksperimente
 - `src/opponents.py`: protivnici za eksperiment 5.2: slučajni, pohlepni, zamka sa solverom i AI sa četiri puta više pozicija
 - `src/explain_losses.py`: za izgubljenu partiju nađe prvu grešku AI i njen uzrok
-- `src/measure_speed.py`, `src/experiment_51.py`, `src/experiment_52.py`: mjerenje brzine i eksperimenti 5.1 i 5.2
-- `src/static/`: stranica s tablom na canvasu
+- `src/measure_speed.py`, `src/experiment_51.py`, `src/experiment_52.py`, `src/experiment_53.py`: mjerenje brzine i eksperimenti 5.1, 5.2 i 5.3
+- `src/static/`: stranica s tablom na canvasu, u izgledu stare geodetske karte; `draw.js` crta tablu, `app.js` vodi igru

@@ -7,38 +7,122 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Triba</h1>
-      <form id="new-game">
-        <label>Širina <input id="width" type="number" min="2" max="20" value="6"></label>
-        <label>Visina <input id="height" type="number" min="2" max="20" value="6"></label>
-        <button type="submit">Nova partija</button>
-      </form>
-    </header>
+  <div class="sheet">
+    <div class="frame">
+      <div class="scale" id="scale-left" aria-hidden="true"></div>
 
-    <p id="status" class="status"></p>
+      <main class="plan">
+        <div class="board-area" id="board-area">
+          <canvas id="board" aria-label="Tabla s tačkama i trouglovima"></canvas>
+        </div>
 
-    <div id="frame" class="frame">
-      <canvas id="board"></canvas>
+        <aside class="side">
+          <section class="legend">
+            <h2>Tumač znakova</h2>
+            <ul>
+              <li><canvas class="mark" data-mark="free"></canvas>Slobodna tačka</li>
+              <li><canvas class="mark" data-mark="p1"></canvas>Bijeli</li>
+              <li><canvas class="mark" data-mark="used"></canvas>Zauzeta tačka</li>
+              <li><canvas class="mark" data-mark="p2"></canvas>Žuti</li>
+              <li><canvas class="mark" data-mark="removed"></canvas>Izbačena tačka</li>
+              <li><canvas class="mark" data-mark="selected"></canvas>Izabrana tačka</li>
+            </ul>
+          </section>
+
+          <section class="title-block">
+            <div class="row revision" id="revision">
+              <canvas class="mark" data-mark="revision"></canvas>
+              <p id="message" role="status"></p>
+            </div>
+
+            <div class="cols wide-left">
+              <p class="status">
+                <span class="label" id="turn-label">Na potezu:</span>
+                <span id="turn-name"></span>
+                <canvas class="mark" id="turn-mark"></canvas>
+                <span class="label" id="turn-note"></span>
+              </p>
+              <div>
+                <span class="label">Potez</span>
+                <span class="value" id="move-no"></span>
+              </div>
+            </div>
+
+            <form id="new-game" class="cols wide-left" novalidate>
+              <div>
+                <span class="label">Tabla</span>
+                <div class="size">
+                  <label>Širina <input id="width" type="number" min="2" max="20" value="8"></label>
+                  <span class="times">×</span>
+                  <label>Visina <input id="height" type="number" min="2" max="20" value="8"></label>
+                </div>
+              </div>
+              <div class="stack">
+                <button type="submit">Nova partija</button>
+                <button id="edit" type="button" aria-pressed="false">Uredi tablu</button>
+              </div>
+            </form>
+
+            <div class="cols wide-left">
+              <button id="clear" type="button" class="cell-button">Poništi izbor</button>
+              <button id="undo" type="button" class="cell-button">Vrati potez</button>
+            </div>
+
+            <fieldset class="row">
+              <legend class="label">Način igre</legend>
+              <div class="options">
+                <label><input type="radio" name="mode" value="human" checked> Dva igrača</label>
+                <label><input type="radio" name="mode" value="human-ai"> Protiv računara</label>
+                <label><input type="radio" name="mode" value="ai-ai"> Računar protiv računara</label>
+              </div>
+            </fieldset>
+
+            <div class="cols wide-left">
+              <fieldset id="time-choice">
+                <legend class="label">Vrijeme računara po potezu</legend>
+                <div class="options">
+                  <label><input type="radio" name="time" value="0.5"> 0,5 s</label>
+                  <label><input type="radio" name="time" value="1" checked> 1 s</label>
+                  <label><input type="radio" name="time" value="2"> 2 s</label>
+                </div>
+              </fieldset>
+              <fieldset id="side-choice">
+                <legend class="label">Čovjek igra</legend>
+                <div class="options column">
+                  <label><input type="radio" name="side" value="1" checked> prvi, Bijeli</label>
+                  <label><input type="radio" name="side" value="2"> drugi, Žuti</label>
+                </div>
+              </fieldset>
+              <button id="pause" type="button" class="cell-button" hidden>Pauza</button>
+            </div>
+
+            <div class="cols wide-left">
+              <div>
+                <span class="label">Pregled partije</span>
+                <div class="replay">
+                  <button id="back" type="button" class="step" aria-label="Nazad" title="Nazad (strelica lijevo)"></button>
+                  <span id="move-number"></span>
+                  <button id="forward" type="button" class="step next" aria-label="Naprijed" title="Naprijed (strelica desno)"></button>
+                </div>
+              </div>
+              <div class="stack">
+                <button id="save" type="button">Sačuvaj partiju</button>
+                <button id="open" type="button">Otvori partiju</button>
+              </div>
+              <input id="open-file" type="file" accept=".json,application/json" hidden>
+            </div>
+
+            <div class="row title">
+              <h1>Triba</h1>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <div class="scale" id="scale-right" aria-hidden="true"></div>
     </div>
-
-    <p id="message" class="message" role="status"></p>
-
-    <div class="actions">
-      <button id="clear" type="button">Poništi izbor</button>
-      <button id="undo" type="button">Vrati potez</button>
-    </div>
-
-    <div class="actions">
-      <button id="back" type="button">◀ Nazad</button>
-      <span id="move-number" class="move-number"></span>
-      <button id="forward" type="button">Naprijed ▶</button>
-      <button id="save" type="button">Sačuvaj partiju</button>
-      <button id="open" type="button">Otvori partiju</button>
-      <input id="open-file" type="file" accept=".json,application/json" hidden>
-    </div>
-  </main>
+  </div>
+  <script src="/static/draw.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

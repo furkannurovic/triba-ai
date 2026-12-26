@@ -1,0 +1,4 @@
+label,move,legal_moves,cause,fixed
+e53/8x8/8x8 kao okvir širine 2/25,6,199,lost before the solver could judge,
+e53/8x8/8x8 s rupom 2 × 2 u sredini/16,9,82,lost before the solver could judge,
+e53/8x8/8x8 s rupom 2 × 2 u sredini/34,9,50,lost before the solver could judge,

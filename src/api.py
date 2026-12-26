@@ -1,10 +1,16 @@
 """Answers to the page. The page keeps the game and sends the whole move list every time."""
 
+import math
+
 import numpy as np
 
+from ai_player import DEFAULT_SETTINGS, choose_move
 from board import BLOCKED, board_spec_error, point_xy
 from reference_rules import move_error
 from rules import has_legal_move, position_after_moves
+
+MIN_AI_TIME = 0.1
+MAX_AI_TIME = 5.0
 
 
 def read_point(value):
@@ -102,3 +108,40 @@ def answer_move_request(data):
     if state is None:
         return {"ok": False, "reason": "Lista poteza sadrži nedozvoljen potez."}
     return {"ok": True, "state": state}
+
+
+def read_time_limit(value):
+    """Seconds per AI move, kept between MIN_AI_TIME and MAX_AI_TIME, or None if not a number."""
+    if value is None:
+        return DEFAULT_SETTINGS["time_limit"]
+    if type(value) not in (int, float) or not math.isfinite(value):
+        return None
+    return min(max(value, MIN_AI_TIME), MAX_AI_TIME)
+
+
+def answer_ai_move_request(data):
+    """The computer's move and the new state, or the reason it cannot play."""
+    game, reason = read_game(data)
+    if reason:
+        return {"ok": False, "reason": reason}
+    time_limit = read_time_limit(data.get("time_limit"))
+    if time_limit is None:
+        return {"ok": False, "reason": "Vrijeme za potez računara mora biti broj sekundi."}
+    state = game_state(game)
+    if state is None:
+        return {"ok": False, "reason": "Lista poteza sadrži nedozvoljen potez."}
+    if state["game_over"]:
+        return {"ok": False, "reason": "Partija je završena."}
+    settings = {**DEFAULT_SETTINGS, "time_limit": time_limit}
+    move, info = choose_move(game["width"], game["height"], game["removed"], game["moves"], settings)
+    triangle = tuple((int(x), int(y)) for x, y in move)
+    game["moves"].append(triangle)
+    state = game_state(game)
+    if state is None:
+        return {"ok": False, "reason": "Računar je predložio nedozvoljen potez."}
+    return {
+        "ok": True,
+        "move": [list(p) for p in triangle],
+        "info": {"depth": int(info["depth"]), "nodes": int(info["nodes"]), "value": int(info["value"])},
+        "state": state,
+    }

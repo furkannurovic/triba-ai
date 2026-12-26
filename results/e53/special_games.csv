@@ -1,0 +1,161 @@
+label,board,ai_first,seed,ai_won,move_count
+e53/8x8/8x8 s rupom 2 × 2 u sredini/0,8x8 s rupom 2 × 2 u sredini,True,2099568007,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/1,8x8 s rupom 2 × 2 u sredini,False,3978965949,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/2,8x8 s rupom 2 × 2 u sredini,True,4113449076,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/3,8x8 s rupom 2 × 2 u sredini,False,1249639826,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/4,8x8 s rupom 2 × 2 u sredini,True,2708063905,True,11
+e53/8x8/8x8 s rupom 2 × 2 u sredini/5,8x8 s rupom 2 × 2 u sredini,False,2489351642,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/6,8x8 s rupom 2 × 2 u sredini,True,353985237,True,15
+e53/8x8/8x8 s rupom 2 × 2 u sredini/7,8x8 s rupom 2 × 2 u sredini,False,1926507276,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/8,8x8 s rupom 2 × 2 u sredini,True,510335906,True,11
+e53/8x8/8x8 s rupom 2 × 2 u sredini/9,8x8 s rupom 2 × 2 u sredini,False,278170302,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/10,8x8 s rupom 2 × 2 u sredini,True,346063927,True,15
+e53/8x8/8x8 s rupom 2 × 2 u sredini/11,8x8 s rupom 2 × 2 u sredini,False,3153712397,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/12,8x8 s rupom 2 × 2 u sredini,True,446381518,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/13,8x8 s rupom 2 × 2 u sredini,False,1666791173,True,10
+e53/8x8/8x8 s rupom 2 × 2 u sredini/14,8x8 s rupom 2 × 2 u sredini,True,2726548588,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/15,8x8 s rupom 2 × 2 u sredini,False,1060703066,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/16,8x8 s rupom 2 × 2 u sredini,True,3247157312,False,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/17,8x8 s rupom 2 × 2 u sredini,False,441464996,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/18,8x8 s rupom 2 × 2 u sredini,True,3161505160,True,11
+e53/8x8/8x8 s rupom 2 × 2 u sredini/19,8x8 s rupom 2 × 2 u sredini,False,94317504,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/20,8x8 s rupom 2 × 2 u sredini,True,986998642,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/21,8x8 s rupom 2 × 2 u sredini,False,1224189271,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/22,8x8 s rupom 2 × 2 u sredini,True,1392676697,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/23,8x8 s rupom 2 × 2 u sredini,False,264469969,True,16
+e53/8x8/8x8 s rupom 2 × 2 u sredini/24,8x8 s rupom 2 × 2 u sredini,True,3236209684,True,15
+e53/8x8/8x8 s rupom 2 × 2 u sredini/25,8x8 s rupom 2 × 2 u sredini,False,878323043,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/26,8x8 s rupom 2 × 2 u sredini,True,3197983190,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/27,8x8 s rupom 2 × 2 u sredini,False,2131790221,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/28,8x8 s rupom 2 × 2 u sredini,True,3564921686,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/29,8x8 s rupom 2 × 2 u sredini,False,3235936736,True,10
+e53/8x8/8x8 s rupom 2 × 2 u sredini/30,8x8 s rupom 2 × 2 u sredini,True,2406929967,True,11
+e53/8x8/8x8 s rupom 2 × 2 u sredini/31,8x8 s rupom 2 × 2 u sredini,False,4084205502,True,16
+e53/8x8/8x8 s rupom 2 × 2 u sredini/32,8x8 s rupom 2 × 2 u sredini,True,4257511064,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/33,8x8 s rupom 2 × 2 u sredini,False,3440513767,True,10
+e53/8x8/8x8 s rupom 2 × 2 u sredini/34,8x8 s rupom 2 × 2 u sredini,True,668710786,False,10
+e53/8x8/8x8 s rupom 2 × 2 u sredini/35,8x8 s rupom 2 × 2 u sredini,False,962651042,True,14
+e53/8x8/8x8 s rupom 2 × 2 u sredini/36,8x8 s rupom 2 × 2 u sredini,True,232955912,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/37,8x8 s rupom 2 × 2 u sredini,False,1373509665,True,12
+e53/8x8/8x8 s rupom 2 × 2 u sredini/38,8x8 s rupom 2 × 2 u sredini,True,4099595619,True,13
+e53/8x8/8x8 s rupom 2 × 2 u sredini/39,8x8 s rupom 2 × 2 u sredini,False,2384033388,True,14
+e53/10x10/10x10 u obliku slova L/0,10x10 u obliku slova L,True,1497497560,True,13
+e53/10x10/10x10 u obliku slova L/1,10x10 u obliku slova L,False,1160406577,True,12
+e53/10x10/10x10 u obliku slova L/2,10x10 u obliku slova L,True,2499085951,True,15
+e53/10x10/10x10 u obliku slova L/3,10x10 u obliku slova L,False,3738120179,True,14
+e53/10x10/10x10 u obliku slova L/4,10x10 u obliku slova L,True,2216898794,True,11
+e53/10x10/10x10 u obliku slova L/5,10x10 u obliku slova L,False,2921458563,True,16
+e53/10x10/10x10 u obliku slova L/6,10x10 u obliku slova L,True,1027974473,True,15
+e53/10x10/10x10 u obliku slova L/7,10x10 u obliku slova L,False,2029281282,True,16
+e53/10x10/10x10 u obliku slova L/8,10x10 u obliku slova L,True,2077372079,True,13
+e53/10x10/10x10 u obliku slova L/9,10x10 u obliku slova L,False,2371040105,True,16
+e53/10x10/10x10 u obliku slova L/10,10x10 u obliku slova L,True,1705639492,True,11
+e53/10x10/10x10 u obliku slova L/11,10x10 u obliku slova L,False,3690360990,True,18
+e53/10x10/10x10 u obliku slova L/12,10x10 u obliku slova L,True,35824565,True,17
+e53/10x10/10x10 u obliku slova L/13,10x10 u obliku slova L,False,4066718063,True,16
+e53/10x10/10x10 u obliku slova L/14,10x10 u obliku slova L,True,896512637,True,15
+e53/10x10/10x10 u obliku slova L/15,10x10 u obliku slova L,False,569109817,True,14
+e53/10x10/10x10 u obliku slova L/16,10x10 u obliku slova L,True,2134455599,True,17
+e53/10x10/10x10 u obliku slova L/17,10x10 u obliku slova L,False,3948357928,True,16
+e53/10x10/10x10 u obliku slova L/18,10x10 u obliku slova L,True,311907438,True,17
+e53/10x10/10x10 u obliku slova L/19,10x10 u obliku slova L,False,1956308533,True,14
+e53/10x10/10x10 u obliku slova L/20,10x10 u obliku slova L,True,2510034802,True,15
+e53/10x10/10x10 u obliku slova L/21,10x10 u obliku slova L,False,3741772931,True,14
+e53/10x10/10x10 u obliku slova L/22,10x10 u obliku slova L,True,3263853896,True,17
+e53/10x10/10x10 u obliku slova L/23,10x10 u obliku slova L,False,3231430953,True,14
+e53/10x10/10x10 u obliku slova L/24,10x10 u obliku slova L,True,3220791892,True,17
+e53/10x10/10x10 u obliku slova L/25,10x10 u obliku slova L,False,1456020984,True,18
+e53/10x10/10x10 u obliku slova L/26,10x10 u obliku slova L,True,2750823508,True,17
+e53/10x10/10x10 u obliku slova L/27,10x10 u obliku slova L,False,1377633375,True,16
+e53/10x10/10x10 u obliku slova L/28,10x10 u obliku slova L,True,1533985801,True,17
+e53/10x10/10x10 u obliku slova L/29,10x10 u obliku slova L,False,396954766,True,18
+e53/10x10/10x10 u obliku slova L/30,10x10 u obliku slova L,True,2873767371,True,17
+e53/10x10/10x10 u obliku slova L/31,10x10 u obliku slova L,False,2583295194,True,16
+e53/10x10/10x10 u obliku slova L/32,10x10 u obliku slova L,True,2322067992,True,17
+e53/10x10/10x10 u obliku slova L/33,10x10 u obliku slova L,False,2501833772,True,12
+e53/10x10/10x10 u obliku slova L/34,10x10 u obliku slova L,True,2353776744,True,15
+e53/10x10/10x10 u obliku slova L/35,10x10 u obliku slova L,False,1125590455,True,18
+e53/10x10/10x10 u obliku slova L/36,10x10 u obliku slova L,True,1617180128,True,15
+e53/10x10/10x10 u obliku slova L/37,10x10 u obliku slova L,False,3767135440,True,14
+e53/10x10/10x10 u obliku slova L/38,10x10 u obliku slova L,True,1649891036,True,17
+e53/10x10/10x10 u obliku slova L/39,10x10 u obliku slova L,False,3029763116,True,14
+e53/9x9/9x9 u obliku krsta/0,9x9 u obliku krsta,True,1351498586,True,11
+e53/9x9/9x9 u obliku krsta/1,9x9 u obliku krsta,False,2084038318,True,10
+e53/9x9/9x9 u obliku krsta/2,9x9 u obliku krsta,True,3955832068,True,11
+e53/9x9/9x9 u obliku krsta/3,9x9 u obliku krsta,False,462714642,True,10
+e53/9x9/9x9 u obliku krsta/4,9x9 u obliku krsta,True,2592513288,True,9
+e53/9x9/9x9 u obliku krsta/5,9x9 u obliku krsta,False,2550223438,True,10
+e53/9x9/9x9 u obliku krsta/6,9x9 u obliku krsta,True,1659276661,True,11
+e53/9x9/9x9 u obliku krsta/7,9x9 u obliku krsta,False,2524509582,True,10
+e53/9x9/9x9 u obliku krsta/8,9x9 u obliku krsta,True,2236885780,True,9
+e53/9x9/9x9 u obliku krsta/9,9x9 u obliku krsta,False,567510052,True,10
+e53/9x9/9x9 u obliku krsta/10,9x9 u obliku krsta,True,2896488533,True,9
+e53/9x9/9x9 u obliku krsta/11,9x9 u obliku krsta,False,515841615,True,10
+e53/9x9/9x9 u obliku krsta/12,9x9 u obliku krsta,True,858278471,True,9
+e53/9x9/9x9 u obliku krsta/13,9x9 u obliku krsta,False,3572355127,True,8
+e53/9x9/9x9 u obliku krsta/14,9x9 u obliku krsta,True,3292050882,True,9
+e53/9x9/9x9 u obliku krsta/15,9x9 u obliku krsta,False,2036431298,True,10
+e53/9x9/9x9 u obliku krsta/16,9x9 u obliku krsta,True,111697755,True,9
+e53/9x9/9x9 u obliku krsta/17,9x9 u obliku krsta,False,3289549772,True,10
+e53/9x9/9x9 u obliku krsta/18,9x9 u obliku krsta,True,272600755,True,13
+e53/9x9/9x9 u obliku krsta/19,9x9 u obliku krsta,False,521623957,True,8
+e53/9x9/9x9 u obliku krsta/20,9x9 u obliku krsta,True,2765409642,True,9
+e53/9x9/9x9 u obliku krsta/21,9x9 u obliku krsta,False,3085516342,True,8
+e53/9x9/9x9 u obliku krsta/22,9x9 u obliku krsta,True,367983670,True,11
+e53/9x9/9x9 u obliku krsta/23,9x9 u obliku krsta,False,3228606724,True,10
+e53/9x9/9x9 u obliku krsta/24,9x9 u obliku krsta,True,2335977303,True,9
+e53/9x9/9x9 u obliku krsta/25,9x9 u obliku krsta,False,2114027574,True,10
+e53/9x9/9x9 u obliku krsta/26,9x9 u obliku krsta,True,1705811397,True,11
+e53/9x9/9x9 u obliku krsta/27,9x9 u obliku krsta,False,2218378310,True,10
+e53/9x9/9x9 u obliku krsta/28,9x9 u obliku krsta,True,2563565932,True,9
+e53/9x9/9x9 u obliku krsta/29,9x9 u obliku krsta,False,3718471840,True,10
+e53/9x9/9x9 u obliku krsta/30,9x9 u obliku krsta,True,2964722959,True,11
+e53/9x9/9x9 u obliku krsta/31,9x9 u obliku krsta,False,1136155443,True,12
+e53/9x9/9x9 u obliku krsta/32,9x9 u obliku krsta,True,1721761971,True,11
+e53/9x9/9x9 u obliku krsta/33,9x9 u obliku krsta,False,307453131,True,12
+e53/9x9/9x9 u obliku krsta/34,9x9 u obliku krsta,True,29281825,True,9
+e53/9x9/9x9 u obliku krsta/35,9x9 u obliku krsta,False,1407339942,True,10
+e53/9x9/9x9 u obliku krsta/36,9x9 u obliku krsta,True,3826536261,True,11
+e53/9x9/9x9 u obliku krsta/37,9x9 u obliku krsta,False,710086131,True,10
+e53/9x9/9x9 u obliku krsta/38,9x9 u obliku krsta,True,3320323556,True,11
+e53/9x9/9x9 u obliku krsta/39,9x9 u obliku krsta,False,4227003662,True,8
+e53/8x8/8x8 kao okvir širine 2/0,8x8 kao okvir širine 2,True,1081598770,True,11
+e53/8x8/8x8 kao okvir širine 2/1,8x8 kao okvir širine 2,False,829671833,True,8
+e53/8x8/8x8 kao okvir širine 2/2,8x8 kao okvir širine 2,True,2955072027,True,11
+e53/8x8/8x8 kao okvir širine 2/3,8x8 kao okvir širine 2,False,443050619,True,6
+e53/8x8/8x8 kao okvir širine 2/4,8x8 kao okvir širine 2,True,1169761856,True,9
+e53/8x8/8x8 kao okvir širine 2/5,8x8 kao okvir širine 2,False,2716721869,True,10
+e53/8x8/8x8 kao okvir širine 2/6,8x8 kao okvir širine 2,True,261792571,True,9
+e53/8x8/8x8 kao okvir širine 2/7,8x8 kao okvir širine 2,False,3038269465,True,10
+e53/8x8/8x8 kao okvir širine 2/8,8x8 kao okvir širine 2,True,2345711926,True,11
+e53/8x8/8x8 kao okvir širine 2/9,8x8 kao okvir širine 2,False,4005095936,True,10
+e53/8x8/8x8 kao okvir širine 2/10,8x8 kao okvir širine 2,True,1797658886,True,11
+e53/8x8/8x8 kao okvir širine 2/11,8x8 kao okvir širine 2,False,3587829291,True,10
+e53/8x8/8x8 kao okvir širine 2/12,8x8 kao okvir širine 2,True,398228063,True,13
+e53/8x8/8x8 kao okvir širine 2/13,8x8 kao okvir širine 2,False,2730802032,True,10
+e53/8x8/8x8 kao okvir širine 2/14,8x8 kao okvir širine 2,True,1245850185,True,11
+e53/8x8/8x8 kao okvir širine 2/15,8x8 kao okvir širine 2,False,3205948844,True,6
+e53/8x8/8x8 kao okvir širine 2/16,8x8 kao okvir širine 2,True,1895847376,True,11
+e53/8x8/8x8 kao okvir širine 2/17,8x8 kao okvir širine 2,False,3955810802,True,8
+e53/8x8/8x8 kao okvir širine 2/18,8x8 kao okvir širine 2,True,463532815,True,11
+e53/8x8/8x8 kao okvir širine 2/19,8x8 kao okvir širine 2,False,1429802776,True,10
+e53/8x8/8x8 kao okvir širine 2/20,8x8 kao okvir širine 2,True,3486472039,True,11
+e53/8x8/8x8 kao okvir širine 2/21,8x8 kao okvir širine 2,False,603949642,True,12
+e53/8x8/8x8 kao okvir širine 2/22,8x8 kao okvir širine 2,True,1948090321,True,11
+e53/8x8/8x8 kao okvir širine 2/23,8x8 kao okvir širine 2,False,2451346226,True,10
+e53/8x8/8x8 kao okvir širine 2/24,8x8 kao okvir širine 2,True,3429709039,True,11
+e53/8x8/8x8 kao okvir širine 2/25,8x8 kao okvir širine 2,False,1421964276,False,11
+e53/8x8/8x8 kao okvir širine 2/26,8x8 kao okvir širine 2,True,1002637786,True,9
+e53/8x8/8x8 kao okvir širine 2/27,8x8 kao okvir širine 2,False,3410588454,True,10
+e53/8x8/8x8 kao okvir širine 2/28,8x8 kao okvir širine 2,True,3877319902,True,11
+e53/8x8/8x8 kao okvir širine 2/29,8x8 kao okvir širine 2,False,1131349379,True,10
+e53/8x8/8x8 kao okvir širine 2/30,8x8 kao okvir širine 2,True,579403540,True,7
+e53/8x8/8x8 kao okvir širine 2/31,8x8 kao okvir širine 2,False,3757412540,True,10
+e53/8x8/8x8 kao okvir širine 2/32,8x8 kao okvir širine 2,True,2197148105,True,9
+e53/8x8/8x8 kao okvir širine 2/33,8x8 kao okvir širine 2,False,1150876601,True,10
+e53/8x8/8x8 kao okvir širine 2/34,8x8 kao okvir širine 2,True,368489281,True,11
+e53/8x8/8x8 kao okvir širine 2/35,8x8 kao okvir širine 2,False,1675282177,True,12
+e53/8x8/8x8 kao okvir širine 2/36,8x8 kao okvir širine 2,True,1353829306,True,11
+e53/8x8/8x8 kao okvir širine 2/37,8x8 kao okvir širine 2,False,602936542,True,10
+e53/8x8/8x8 kao okvir širine 2/38,8x8 kao okvir širine 2,True,2306068228,True,11
+e53/8x8/8x8 kao okvir širine 2/39,8x8 kao okvir širine 2,False,2015277274,True,10

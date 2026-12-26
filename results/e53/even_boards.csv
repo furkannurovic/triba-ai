@@ -1,0 +1,10 @@
+board,first_moves,winning_first_moves,grundy,first_player_wins,seconds
+2x2,4,4,1,True,0.14
+2x4,48,20,2,True,0.13
+2x6,180,60,4,True,0.17
+4x4,516,56,5,True,1.75
+2x8,448,96,5,True,0.56
+2x10,900,152,6,True,4.38
+4x6,,,,,
+2x12,1584,240,8,True,36.42
+6x6,,,,,
