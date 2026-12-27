@@ -19,3 +19,7 @@ Svaki poraz iz eksperimenta 5.1 je objašnjen alatom koji nađe prvu grešku AI:
 ## Dan 5
 
 U eksperimentu 5.3 solver je tačno riješio parne table od 2 × 2 do 2 × 12 i 4 × 4, i na svima pobjeđuje prvi igrač, a 4 × 6 i 6 × 6 nije riješio za 10 minuta. Na četiri posebne table s izbačenim tačkama AI je pobijedio slučajnog igrača u 157 od 160 partija. Stranica je dobila novi izgled, kao stara geodetska karta. Dodata je igra protiv računara i računar protiv računara, s izborom vremena po potezu. Uređivač table omogućava izbor dimenzija i izbacivanje tačaka klikom.
+
+## Dan 6
+
+Cijela aplikacija je provjerena u pregledaču: igra dva igrača, protiv računara, računar protiv računara, uređivač table, pregled i otvaranje partije. Popravljene su tri greške na stranici: pad pri otvaranju fajla koji nije partija, oznaka odbijenog poteza koja je ostajala na tabli i gubitak izbačenih tačaka dok se upisuje veličina table. Dodata je provjera ponovljivosti koja svaku 20. partiju iz eksperimenata odigra ponovo iz istog seeda. Sve ponovo odigrane partije, njih 221, ispale su iste potez po potez, a 6 ponovo riješenih parnih tabli dalo je ista rješenja.

@@ -107,6 +107,7 @@ function clearMessages() {
 }
 
 function showError(text) {
+  rejected = null;
   errorText = text;
   render();
 }
@@ -501,6 +502,9 @@ document.getElementById("open-file").addEventListener("change", async (event) =>
   try {
     saved = JSON.parse(await file.text());
   } catch (error) {
+    saved = null;
+  }
+  if (saved === null || typeof saved !== "object" || Array.isArray(saved)) {
     showError("Fajl nije sačuvana partija.");
     return;
   }
@@ -529,8 +533,9 @@ function startGame() {
   const width = Number(widthInput.value);
   const height = Number(heightInput.value);
   const sameSize = width === game.width && height === game.height;
+  const removed = game.removed.filter(([x, y]) => x < width && y < height);
   paused = false;
-  load({ width, height, removed: sameSize ? game.removed.slice() : [], moves: [] });
+  load({ width, height, removed: sameSize ? removed : [], moves: [] });
 }
 
 document.getElementById("new-game").addEventListener("submit", (event) => {
@@ -575,9 +580,9 @@ function sizeChanged() {
   if (!editing || !validSize(width) || !validSize(height)) {
     return;
   }
+  // Removed points off the board are kept: typing "20" passes through "2".
   game.width = width;
   game.height = height;
-  game.removed = game.removed.filter(([x, y]) => x < width && y < height);
   resize();
 }
 

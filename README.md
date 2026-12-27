@@ -50,6 +50,7 @@ python src/explain_losses.py results/e51/lost   # prva greška AI u svakoj izgub
 python src/experiment_52.py trial    # kratka proba eksperimenta 5.2
 python src/experiment_52.py          # 5.2: AI kao prvi igrač na tablama s neparnom stranicom, results/e52/
 python src/experiment_53.py          # 5.3: male parne table riješene tačno i AI na posebnim tablama, results/e53/
+python src/check_repeat.py           # svaku 20. partiju odigra ponovo i provjeri da je ista, results/repeat_check.md
 ```
 
 Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src/experiment_51.py summary` (ili isto za 5.2) napravi tabelu od već sačuvanih partija.
@@ -71,5 +72,6 @@ Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src
 - `src/games.py`: cijele partije za eksperimente
 - `src/opponents.py`: protivnici za eksperiment 5.2: slučajni, pohlepni, zamka sa solverom i AI sa četiri puta više pozicija
 - `src/explain_losses.py`: za izgubljenu partiju nađe prvu grešku AI i njen uzrok
+- `src/check_repeat.py`: provjera da se sačuvane partije ponove potez po potez iz istog seeda
 - `src/measure_speed.py`, `src/experiment_51.py`, `src/experiment_52.py`, `src/experiment_53.py`: mjerenje brzine i eksperimenti 5.1, 5.2 i 5.3
 - `src/static/`: stranica s tablom na canvasu, u izgledu stare geodetske karte; `draw.js` crta tablu, `app.js` vodi igru
