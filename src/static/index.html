@@ -11,9 +11,100 @@
     <div class="frame">
       <div class="scale" id="scale-left" aria-hidden="true"></div>
 
-      <main class="plan">
+      <section class="menu" id="menu" aria-label="Početni meni" hidden>
+        <div class="index">
+          <h2 id="boards-title">Izbor table</h2>
+          <div class="boards" id="boards" role="radiogroup" aria-labelledby="boards-title">
+            <label class="board-card" id="custom-card">
+              <canvas class="preview" id="custom-preview"></canvas>
+              <span class="card-text">
+                <span class="card-head">
+                  <input type="radio" name="board" value="custom">
+                  <span class="card-name">Vlastita</span>
+                </span>
+                <span class="card-size custom-size">
+                  <input id="custom-width" type="number" min="2" max="20" value="8" aria-label="Širina">
+                  <span class="times">×</span>
+                  <input id="custom-height" type="number" min="2" max="20" value="8" aria-label="Visina">
+                </span>
+                <span class="card-about">Puna tabla od 2 do 20 tačaka po strani.</span>
+              </span>
+            </label>
+          </div>
+          <p class="index-note">Na posebnim tablama neke tačke su izbačene: ne mogu biti vrh, a stranica smije preći preko njih. Svaka tabla se može dalje urediti.</p>
+        </div>
+
+        <aside class="side">
+          <section class="legend rules">
+            <h2>Pravila</h2>
+            <p>Dva igrača naizmjenično crtaju trouglove s vrhovima u tačkama table. Stranice novog trougla ne smiju dodirnuti ni presjeći postojeći trougao, a tačke preko kojih pređe stranica više se ne koriste. Ko ostane bez dozvoljenog poteza, gubi.</p>
+          </section>
+
+          <form class="title-block" id="menu-form" novalidate>
+            <fieldset class="row">
+              <legend class="label">Način igre</legend>
+              <div class="options">
+                <label><input type="radio" name="menu-mode" value="human" checked> Dva igrača</label>
+                <label><input type="radio" name="menu-mode" value="human-ai"> Protiv računara</label>
+                <label><input type="radio" name="menu-mode" value="ai-ai"> Računar protiv računara</label>
+              </div>
+            </fieldset>
+
+            <div class="cols wide-left">
+              <fieldset id="menu-time">
+                <legend class="label">Vrijeme računara po potezu</legend>
+                <div class="options">
+                  <label><input type="radio" name="menu-time" value="0.5"> 0,5 s</label>
+                  <label><input type="radio" name="menu-time" value="1" checked> 1 s</label>
+                  <label><input type="radio" name="menu-time" value="2"> 2 s</label>
+                </div>
+              </fieldset>
+              <fieldset id="menu-side">
+                <legend class="label">Čovjek igra</legend>
+                <div class="options column">
+                  <label><input type="radio" name="menu-side" value="1" checked> prvi, Bijeli</label>
+                  <label><input type="radio" name="menu-side" value="2"> drugi, Žuti</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <p class="row menu-message" id="menu-message" role="status" hidden></p>
+
+            <div class="cols wide-left">
+              <button type="submit" class="cell-button primary">Započni partiju</button>
+              <div class="stack">
+                <button id="menu-edit" type="button">Uredi tablu</button>
+                <button id="menu-open" type="button">Otvori partiju</button>
+              </div>
+            </div>
+
+            <button id="menu-back" type="button" class="cell-button" hidden>Nazad na partiju</button>
+
+            <div class="row title">
+              <h1>Triba</h1>
+            </div>
+          </form>
+        </aside>
+      </section>
+
+      <main class="plan" id="plan">
         <div class="board-area" id="board-area">
           <canvas id="board" aria-label="Tabla s tačkama i trouglovima"></canvas>
+
+          <div class="result" id="result" role="dialog" aria-labelledby="result-title" hidden>
+            <div class="result-inner">
+              <div class="result-text">
+                <span class="label">Kraj partije</span>
+                <h2 id="result-title"><span id="result-name"></span><canvas class="mark" id="result-mark"></canvas></h2>
+                <p id="result-about"></p>
+              </div>
+              <div class="result-actions">
+                <button id="again" type="button" class="primary">Igraj ponovo</button>
+                <button id="result-menu" type="button">Izbor table</button>
+                <button id="result-close" type="button">Pogledaj tablu</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <aside class="side">
@@ -86,14 +177,17 @@
                   <label><input type="radio" name="time" value="2"> 2 s</label>
                 </div>
               </fieldset>
-              <fieldset id="side-choice">
-                <legend class="label">Čovjek igra</legend>
-                <div class="options column">
-                  <label><input type="radio" name="side" value="1" checked> prvi, Bijeli</label>
-                  <label><input type="radio" name="side" value="2"> drugi, Žuti</label>
-                </div>
-              </fieldset>
-              <button id="pause" type="button" class="cell-button" hidden>Pauza</button>
+              <!-- Only one of the two is visible, but both keep their place, so the row keeps its height. -->
+              <div class="swap">
+                <fieldset id="side-choice">
+                  <legend class="label">Čovjek igra</legend>
+                  <div class="options column">
+                    <label><input type="radio" name="side" value="1" checked> prvi, Bijeli</label>
+                    <label><input type="radio" name="side" value="2"> drugi, Žuti</label>
+                  </div>
+                </fieldset>
+                <button id="pause" type="button" class="cell-button gone">Pauza</button>
+              </div>
             </div>
 
             <div class="cols wide-left">
@@ -112,8 +206,9 @@
               <input id="open-file" type="file" accept=".json,application/json" hidden>
             </div>
 
-            <div class="row title">
+            <div class="cols wide-left title-row">
               <h1>Triba</h1>
+              <button id="to-menu" type="button" class="cell-button">Izbor table</button>
             </div>
           </section>
         </aside>
@@ -124,5 +219,6 @@
   </div>
   <script src="/static/draw.js"></script>
   <script src="/static/app.js"></script>
+  <script src="/static/menu.js"></script>
 </body>
 </html>

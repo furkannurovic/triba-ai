@@ -34,8 +34,12 @@ python src/server.py
 
 Zatim u pregledaču otvoriti http://127.0.0.1:5001.
 
+- Na početku se otvara meni: izbor table (4 × 4 do 10 × 10, posebne table Krst, Prsten, Romb i Dvije sobe ili vlastita veličina), način igre i vrijeme računara; dugme „Izbor table“ vraća na meni.
+- Na kraju partije karta s rezultatom nudi „Igraj ponovo“, „Izbor table“ i „Pogledaj tablu“.
+- Klik na izbačenu ili iskorištenu tačku odmah daje razlog, a poslije odbijenog poteza prve dvije tačke ostaju izabrane.
 - Način igre: dva igrača, protiv računara (čovjek bira da li igra prvi ili drugi) i računar protiv računara, s pauzom.
 - Vrijeme računara po potezu: 0,5 s, 1 s ili 2 s.
+- Računar među jednako dobrim potezima bira slučajno (za svaki potez dobija nov seed), pa partije nisu uvijek iste. Eksperimenti ne šalju seed, pa se uvijek ponove potez po potez.
 - „Uredi tablu“: izbor širine i visine (2 do 20) i klik na tačke koje se izbacuju; „Nova partija“ počinje igru na toj tabli.
 - Partija se može sačuvati, otvoriti i pregledati potez po potez, dugmadima ili strelicama na tastaturi.
 
@@ -106,4 +110,4 @@ Svaka partija se sačuva čim se završi. Ako se pokretanje prekine, `python src
 - `src/explain_losses.py`: za izgubljenu partiju nađe prvu grešku AI i njen uzrok
 - `src/check_repeat.py`: provjera da se sačuvane partije ponove potez po potez iz istog seeda
 - `src/measure_speed.py`, `src/experiment_51.py`, `src/experiment_52.py`, `src/experiment_53.py`: mjerenje brzine i eksperimenti 5.1, 5.2 i 5.3
-- `src/static/`: stranica s tablom na canvasu, u izgledu stare geodetske karte; `draw.js` crta tablu, `app.js` vodi igru
+- `src/static/`: stranica s tablom na canvasu, u izgledu stare geodetske karte; `menu.js` je početni meni, `draw.js` crta tablu, `app.js` vodi igru

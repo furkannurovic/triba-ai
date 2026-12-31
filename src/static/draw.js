@@ -60,22 +60,35 @@ function drawHatch(c, corners) {
 }
 
 // Bijeli: section hatching at 45 degrees. Žuti: translucent yellow wash.
-function drawTriangleShape(c, corners, player, lineWidth) {
+// progress below 1 draws a new triangle part of the way: the outline grows, the inside fades in.
+function drawTriangleShape(c, corners, player, lineWidth, progress) {
+  const part = progress === undefined ? 1 : progress;
+  c.save();
+  c.globalAlpha = part;
   tracePath(c, corners, true);
   if (player === 1) {
-    c.save();
     c.clip();
     drawHatch(c, corners);
-    c.restore();
   } else {
     c.fillStyle = YELLOW_WASH;
     c.fill();
   }
+  c.restore();
   tracePath(c, corners, true);
+  if (part < 1) {
+    let length = 0;
+    for (let i = 0; i < 3; i++) {
+      const [ax, ay] = corners[i];
+      const [bx, by] = corners[(i + 1) % 3];
+      length += Math.hypot(bx - ax, by - ay);
+    }
+    c.setLineDash([length * part, length]);
+  }
   c.lineWidth = lineWidth || 2;
   c.lineJoin = "round";
   c.strokeStyle = PLAYERS[player].color;
   c.stroke();
+  c.setLineDash([]);
 }
 
 // Free station: a ring with a centre point, knocked out so it shows on yellow too.

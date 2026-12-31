@@ -26,4 +26,4 @@ Cijela aplikacija je provjerena u pregledaču: igra dva igrača, protiv računar
 
 ## Dan 7
 
-Projekat je instaliran od nule iz čiste kopije repozitorijuma, tačno po uputstvu iz README-a, i server, potez računara i proba eksperimenta 5.1 rade. README je dobio opis kako AI igra: pretragu, izbor kandidata, procjenu pozicije, solver i zašto je vrijeme po potezu zamijenjeno brojem pozicija. Dodat je spisak razmatranih i odbačenih mogućnosti i pregled rezultata svih eksperimenata. Na kraju je projekat provjeren prema svim zahtjevima zadatka.
+Projekat je instaliran od nule iz čiste kopije repozitorijuma, tačno po uputstvu iz README-a, i server, potez računara i proba eksperimenta 5.1 rade. README je dobio opis kako AI igra: pretragu, izbor kandidata, procjenu pozicije, solver i zašto je vrijeme po potezu zamijenjeno brojem pozicija. Dodat je spisak razmatranih i odbačenih mogućnosti i pregled rezultata svih eksperimenata. Na kraju je projekat provjeren prema svim zahtjevima zadatka. U aplikaciji računar sada među jednako dobrim potezima bira slučajno, pa partije računar protiv računara nisu uvijek iste.

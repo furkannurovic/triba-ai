@@ -79,6 +79,7 @@ body {
 }
 
 .board-area {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,6 +101,10 @@ canvas {
 
 #board.waiting {
   cursor: progress;
+}
+
+#board.refused {
+  cursor: not-allowed;
 }
 
 .side {
@@ -272,8 +277,46 @@ button {
   min-height: 58px;
 }
 
-.cols > .cell-button {
+.cols > .cell-button,
+.swap > .cell-button {
   padding: 0 12px;
+}
+
+/* The side choice and the pause button share one cell; the hidden one still holds its height. */
+.cols > .swap {
+  display: grid;
+  padding: 0;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+.swap > fieldset {
+  padding: 12px 18px;
+}
+
+.gone {
+  visibility: hidden;
+}
+
+/* The main action: inverted, like the pressed editor button. */
+.primary,
+.primary:hover:not(:disabled) {
+  color: var(--ground);
+  background: var(--paper);
+}
+
+.primary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.primary:active:not(:disabled) {
+  background: var(--faded);
+}
+
+.primary:focus-visible {
+  outline-color: var(--ground);
 }
 
 /* Two buttons stacked in one cell of the title block. */
@@ -372,6 +415,7 @@ fieldset:disabled label {
 
 /* Radio buttons drawn as survey stations: a ring with a centre point. */
 input[type="radio"] {
+  flex: none;
   appearance: none;
   display: grid;
   place-content: center;
@@ -420,7 +464,8 @@ input[type="radio"]:checked::before {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.title {
+.title,
+.cols.title-row > h1 {
   padding: 4px 18px 10px;
 }
 
@@ -429,8 +474,179 @@ h1 {
   letter-spacing: 0.01em;
 }
 
+/* Result card: a small sheet with its own neatline, laid over the board. */
+.result {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: min(440px, calc(100% - 24px));
+  padding: 4px;
+  background: rgba(24, 68, 121, 0.96);
+  border: 1px solid var(--paper);
+  box-shadow: 0 18px 50px rgba(8, 24, 52, 0.45);
+  transform: translate(-50%, -50%);
+  animation: appear 220ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px));
+  }
+}
+
+.result-inner {
+  border: 2px solid var(--paper);
+}
+
+.result-text {
+  padding: 14px 20px 18px;
+}
+
+.result h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 8px;
+  font: italic 34px/1.05 var(--title);
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--paper);
+}
+
+.result-actions button {
+  min-height: 48px;
+  padding: 6px 8px;
+}
+
+.result-actions button + button {
+  border-left: 1px solid var(--paper);
+}
+
+.result-actions button:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Start menu: an index of boards on the left, the title block on the right. */
+.menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+}
+
+.index {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px 32px;
+}
+
+.index > * {
+  width: 100%;
+  max-width: 800px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.index > h2 {
+  margin-bottom: 10px;
+}
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--paper);
+  border-left: 1px solid var(--paper);
+}
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  border-right: 1px solid var(--paper);
+  border-bottom: 1px solid var(--paper);
+  cursor: pointer;
+}
+
+.board-card:hover {
+  background: rgba(238, 243, 247, 0.07);
+}
+
+/* The chosen board gets a second, heavier line, like the neatline of the sheet. */
+.board-card:has(input:checked) {
+  outline: 2px solid var(--paper);
+  outline-offset: -6px;
+}
+
+.preview {
+  align-self: center;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-name {
+  font: italic 22px/1.1 var(--title);
+}
+
+.card-size {
+  font: 13px/1.2 var(--label);
+  color: var(--faded);
+}
+
+.card-about {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--faded);
+}
+
+.custom-size {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.custom-size input[type="number"] {
+  width: 2.2em;
+  font-size: 18px;
+}
+
+.custom-size .times {
+  font: 16px var(--title);
+}
+
+.index-note {
+  margin-top: 12px;
+  font: italic 15px/1.4 var(--note);
+  color: var(--faded);
+}
+
+.rules p {
+  line-height: 1.45;
+}
+
+.menu-message {
+  font: italic 17px/1.35 var(--note);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #turn-mark.thinking {
+  #turn-mark.thinking,
+  .result {
     animation: none;
   }
 }
@@ -456,9 +672,23 @@ h1 {
   .row,
   .cols > *,
   fieldset.row,
-  .cols > fieldset {
+  .cols > fieldset,
+  .swap > fieldset {
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+
+  .cols > .swap {
+    padding: 0;
+  }
+
+  .index {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .board-card {
+    padding: 8px 12px 10px;
   }
 
   .revision {
@@ -484,16 +714,20 @@ h1 {
 }
 
 @media (max-width: 900px) {
-  .plan {
+  .plan,
+  .menu {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .board-area {
+  .board-area,
+  .index {
     padding: 16px 8px;
   }
 
+  /* The messages and controls come right under the board, the legend after them. */
   .legend {
-    padding: 8px 16px 20px;
+    order: 1;
+    padding: 16px 16px 20px;
   }
 
   h1 {
@@ -501,9 +735,32 @@ h1 {
   }
 }
 
+@media (min-width: 901px) and (max-width: 1100px), (max-width: 760px) {
+  .boards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
   .cols.wide-left {
     grid-template-columns: 1fr;
+  }
+
+  /* Narrow cards: the preview already shows the shape. */
+  .board-card {
+    padding: 10px;
+  }
+
+  .board-card .card-about {
+    display: none;
+  }
+
+  .result h2 {
+    font-size: 28px;
+  }
+
+  .result-actions button {
+    font-size: 13px;
   }
 
   .cols.wide-left > * + * {

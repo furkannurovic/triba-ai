@@ -3,6 +3,7 @@
 Moves are triples of point indices. A position's key is the set of moves played.
 """
 
+import random
 import time
 
 from candidates import candidate_moves
@@ -134,6 +135,11 @@ def best_move(point_state, free_side, width, height, played, settings):
     if len(legal) == 0:
         return None, {"depth": 0, "nodes": 0, "value": -WIN}
     moves = candidate_moves(point_state, free_side, width, height, settings["max_candidates"])
+    if settings.get("seed") is not None:
+        # with a seed, equally good moves are picked in a random order
+        rng = random.Random(f"{settings['seed']}-{len(played)}")
+        rng.shuffle(legal)
+        rng.shuffle(moves)
     if len(legal) <= root_solver_moves:
         won, move = solve(legal, width)
         if won:

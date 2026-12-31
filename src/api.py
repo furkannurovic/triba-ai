@@ -127,12 +127,15 @@ def answer_ai_move_request(data):
     time_limit = read_time_limit(data.get("time_limit"))
     if time_limit is None:
         return {"ok": False, "reason": "Vrijeme za potez računara mora biti broj sekundi."}
+    seed = data.get("seed")
+    if seed is not None and type(seed) is not int:
+        return {"ok": False, "reason": "Seed mora biti cijeli broj."}
     state = game_state(game)
     if state is None:
         return {"ok": False, "reason": "Lista poteza sadrži nedozvoljen potez."}
     if state["game_over"]:
         return {"ok": False, "reason": "Partija je završena."}
-    settings = {**DEFAULT_SETTINGS, "time_limit": time_limit}
+    settings = {**DEFAULT_SETTINGS, "time_limit": time_limit, "seed": seed}
     move, info = choose_move(game["width"], game["height"], game["removed"], game["moves"], settings)
     triangle = tuple((int(x), int(y)) for x, y in move)
     game["moves"].append(triangle)
