@@ -39,6 +39,38 @@ Zatim u pregledaču otvoriti http://127.0.0.1:5001.
 - „Uredi tablu“: izbor širine i visine (2 do 20) i klik na tačke koje se izbacuju; „Nova partija“ počinje igru na toj tabli.
 - Partija se može sačuvati, otvoriti i pregledati potez po potez, dugmadima ili strelicama na tastaturi.
 
+## Kako AI igra
+
+- **Pretraga.** Negamax (MinMax) s alfa-beta odsijecanjem, iterativnim produbljivanjem i transpozicionom tabelom. Pretraga ide dubinu po dubinu dok ne potroši zadati broj pozicija, pa potez uvijek postoji. Najbolji potez s prethodne dubine se proba prvi, što ubrzava odsijecanje.
+- **Koji potezi se gledaju.** Na praznoj tabli 20 × 20 dozvoljenih trouglova ima 10 482 124, pa pretraga ne može gledati sve. Kad ih je najviše 200, gleda sve, od najmanjih. Inače gleda male trouglove, koji stanu u kvadrat 3 × 3 tačke i troše najmanje table, i trouglove koji zatvore 3 do 10 slobodnih tačaka i tako odvoje dio table u zasebnu igru.
+- **Procjena pozicije.** Kad pretraga stane prije kraja partije, AI broji male trouglove koji još mogu stati, svaki u svom bloku 2 × 2 tačke, tako da se nikoja dva ne dodiruju. Ako je broj neparan, pozicija je dobra za igrača na potezu. Ideja je da se pred kraj partije igra svodi na takve male poteze, pa odlučuje parnost.
+- **Solver.** Kad se odigra trougao, nestaju on i svi dozvoljeni potezi koji ga dodiruju, a svi ostali potezi ostaju dozvoljeni. Zato su grupe poteza koji se međusobno ne dodiruju nezavisne igre: svaka dobije Grundy vrijednost, a vrijednosti se kombinuju XOR-om. Pozicija je dobijena tačno kad zbir nije 0. Grupe istog oblika (pomjerene, okrenute ili preslikane) računaju se samo jednom. AI bira potez solverom kad pozicija ima najviše 200 dozvoljenih poteza, a unutar pretrage solver rješava pozicije sa najviše 60 poteza.
+- **Vrijeme po potezu.** U eksperimentima AI umjesto vremena dobija fiksan broj pozicija po potezu, pa partija ispadne ista na svakom računaru. Broj je izmjeren (`src/measure_speed.py`) kao medijan pozicija koje AI obiđe u zadatom vremenu na Apple M3: 0,1 s na 6 × 6 (1535 pozicija), 0,25 s na 10 × 10 (5675) i 0,5 s na 20 × 20 (1775). Veća tabla dobija više vremena jer je svaki korak pretrage na njoj sporiji, a vremena su izabrana tako da 3000 partija eksperimenta 5.1 traje manje od dva sata na 8 jezgara. U aplikaciji se bira vrijeme: 0,5 s, 1 s ili 2 s.
+
+Razmatrane i odbačene mogućnosti:
+
+- pretraga svih dozvoljenih poteza: na velikim tablama ne bi završila ni prvu dubinu;
+- dijeljenje table na geometrijske regione za tačno rješenje: solver umjesto toga dijeli same poteze na grupe koje se ne dodiruju, što je tačno i kad regioni nisu odvojeni linijama;
+- vrijeme po potezu u eksperimentima: broj obiđenih pozicija zavisi od brzine računara, pa rezultat ne bi bio ponovljiv;
+- FastAPI umjesto Flaska: server ima samo tri jednostavne rute, pa je Flask dovoljan;
+- SVG umjesto canvasa za tablu: canvas crta cijelu tablu kao jednu sliku, pa stranica ne mora voditi 400 elemenata;
+- uv umjesto pipa: pip je već instaliran uz Python.
+
+Pravila su napisana dva puta: sporo i čitljivo (`src/reference_rules.py`) i brzo u Numbi (`src/rules.py`), da se brza verzija može provjeriti prema sporoj.
+
+## Rezultati
+
+| Tabla | AI prvi | AI drugi | Ukupno |
+|---|---|---|---|
+| 6 × 6 | 488/500 | 490/500 | 978/1000 |
+| 10 × 10 | 497/500 | 494/500 | 991/1000 |
+| 20 × 20 | 492/500 | 492/500 | 984/1000 |
+
+- 5.1, AI protiv slučajnog igrača (tabela iznad): svaki poraz je objašnjen. Greške koje solver može ocijeniti su popravljene, a preostali porazi su odlučeni u otvaranju, dok pozicija ima više od 200 dozvoljenih poteza. Izvještaj: `results/e51/izvjestaj.md`.
+- 5.2, table s neparnom stranicom: na malim tablama AI kao prvi igrač uvijek igra optimalno; na 7 × 7 i 9 × 9 ponekad gubi, najčešće protiv jačeg AI. Izvještaj: `results/e52/izvjestaj.md`.
+- 5.3, po izboru: male parne table riješene tačno (na svim riješenim pobjeđuje prvi igrač) i AI na posebnim tablama s izbačenim tačkama (157 od 160 pobjeda). Izvještaj: `results/e53/izvjestaj.md`.
+- Ponovljivost: svaka 20. partija iz svih eksperimenata odigrana je ponovo i ispala ista (`results/repeat_check.md`).
+
 ## Eksperimenti
 
 ```

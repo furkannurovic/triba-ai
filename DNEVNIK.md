@@ -23,3 +23,7 @@ U eksperimentu 5.3 solver je tačno riješio parne table od 2 × 2 do 2 × 12 i 
 ## Dan 6
 
 Cijela aplikacija je provjerena u pregledaču: igra dva igrača, protiv računara, računar protiv računara, uređivač table, pregled i otvaranje partije. Popravljene su tri greške na stranici: pad pri otvaranju fajla koji nije partija, oznaka odbijenog poteza koja je ostajala na tabli i gubitak izbačenih tačaka dok se upisuje veličina table. Dodata je provjera ponovljivosti koja svaku 20. partiju iz eksperimenata odigra ponovo iz istog seeda. Sve ponovo odigrane partije, njih 221, ispale su iste potez po potez, a 6 ponovo riješenih parnih tabli dalo je ista rješenja.
+
+## Dan 7
+
+Projekat je instaliran od nule iz čiste kopije repozitorijuma, tačno po uputstvu iz README-a, i server, potez računara i proba eksperimenta 5.1 rade. README je dobio opis kako AI igra: pretragu, izbor kandidata, procjenu pozicije, solver i zašto je vrijeme po potezu zamijenjeno brojem pozicija. Dodat je spisak razmatranih i odbačenih mogućnosti i pregled rezultata svih eksperimenata. Na kraju je projekat provjeren prema svim zahtjevima zadatka.
